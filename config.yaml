@@ -1,0 +1,58 @@
+project:
+  name: "3D-Miniature-AI"
+
+
+device:
+  type: "cuda"
+
+
+paths:
+
+  input:
+    "input"
+
+  output:
+    "output"
+
+  models:
+    "models"
+
+
+
+segmentation:
+
+  enabled: true
+
+  model:
+    "sam2"
+
+
+
+generation:
+
+  model:
+    "hunyuan3d-2mini"
+
+  mode:
+    "shape"
+
+
+
+mesh:
+
+  repair: true
+
+  smooth: true
+
+  simplify: true
+
+
+
+export:
+
+  formats:
+
+    - stl
+    - obj
+    - glb
+    - 3mf
