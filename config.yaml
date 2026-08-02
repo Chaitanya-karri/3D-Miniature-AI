@@ -1,58 +1,335 @@
+# ============================================================
+# 3D-Miniature-AI Configuration
+# Advanced Image To 3D Pipeline
+# ============================================================
+
+
 project:
+
   name: "3D-Miniature-AI"
 
+  version: "1.0"
+
+  mode: "production"
+
+
+
+# ============================================================
+# Hardware Configuration
+# ============================================================
 
 device:
-  type: "cuda"
 
+  # auto detects CUDA / CPU
+  type: "auto"
+
+  cuda: true
+
+  precision: "fp16"
+
+  low_vram_mode: true
+
+  cpu_offload: true
+
+  attention_slicing: true
+
+
+
+# ============================================================
+# Folder Paths
+# ============================================================
 
 paths:
 
-  input:
-    "input"
+  input_dir: "input"
 
-  output:
-    "output"
+  output_dir: "output"
 
-  models:
-    "models"
+  model_dir: "models"
+
+  cache_dir: "cache"
+
+  temp_dir: "temp"
 
 
+
+# ============================================================
+# Image Processing
+# ============================================================
+
+preprocess:
+
+  enabled: true
+
+
+  image:
+
+    target_size: 1024
+
+    keep_ratio: true
+
+
+  enhancement:
+
+    denoise: true
+
+    sharpen: true
+
+    contrast: true
+
+    white_balance: true
+
+    clahe: true
+
+
+  background:
+
+    remove: true
+
+    transparent_output: true
+
+
+
+# ============================================================
+# SAM2 Segmentation
+# ============================================================
 
 segmentation:
 
   enabled: true
 
+
   model:
-    "sam2"
+
+    name: "sam2"
+
+    checkpoint:
+      "models/sam2"
 
 
+  settings:
+
+    automatic_mask: true
+
+    multiple_objects: false
+
+    keep_largest_object: true
+
+    refine_edges: true
+
+
+
+# ============================================================
+# Hunyuan3D Generation
+# ============================================================
 
 generation:
 
+
+  engine:
+
+    name: "hunyuan3d"
+
+
   model:
-    "hunyuan3d-2mini"
+
+    # low GPU recommended
+    name: "Hunyuan3D-2mini"
+
+
+    # alternatives:
+    #
+    # Hunyuan3D-2mini
+    # Hunyuan3D-2.1
+
 
   mode:
-    "shape"
+
+    # shape only saves VRAM
+    type: "shape"
 
 
+
+  inference:
+
+
+    steps: 50
+
+
+    guidance_scale: 5.0
+
+
+    seed: 42
+
+
+    batch_size: 1
+
+
+
+  optimization:
+
+
+    fp16: true
+
+    enable_xformers: true
+
+    cpu_offload: true
+
+    low_memory: true
+
+
+
+# ============================================================
+# Mesh Processing
+# ============================================================
 
 mesh:
 
-  repair: true
 
-  smooth: true
-
-  simplify: true
+  processing: true
 
 
+  cleanup:
+
+
+    remove_duplicates: true
+
+    remove_degenerate: true
+
+    remove_unconnected: true
+
+
+
+  normals:
+
+
+    calculate: true
+
+    orient: true
+
+
+
+  smoothing:
+
+
+    enabled: true
+
+    iterations: 3
+
+
+
+  simplify:
+
+
+    enabled: true
+
+    target_faces: 150000
+
+
+
+  reconstruction:
+
+
+    method: "poisson"
+
+    depth: 8
+
+
+
+# ============================================================
+# Mesh Repair
+# ============================================================
+
+repair:
+
+
+  enabled: true
+
+
+  watertight:
+
+    enabled: true
+
+
+  holes:
+
+    fill: true
+
+
+  fix_normals:
+
+    enabled: true
+
+
+
+  tools:
+
+
+    meshfix: true
+
+    meshlib: true
+
+
+
+# ============================================================
+# Export Settings
+# ============================================================
 
 export:
 
+
+  directory:
+
+    "output"
+
+
+
   formats:
 
-    - stl
-    - obj
-    - glb
-    - 3mf
+
+    stl:
+
+      enabled: true
+
+
+    obj:
+
+      enabled: true
+
+
+    glb:
+
+      enabled: true
+
+
+    3mf:
+
+      enabled: true
+
+
+
+  quality:
+
+
+    binary_stl: true
+
+    compress: true
+
+
+
+# ============================================================
+# Logging
+# ============================================================
+
+logging:
+
+
+  level: "INFO"
+
+
+  save_logs: true
+
+
+  log_file:
+
+    "output/pipeline.log"
