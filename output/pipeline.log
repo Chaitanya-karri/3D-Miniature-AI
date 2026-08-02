@@ -16,3 +16,15 @@
 2026-08-02 16:58:10,939 | INFO | Running on CPU
 2026-08-02 16:58:10,939 | INFO | [START] Logger Test
 2026-08-02 16:58:11,940 | INFO | [DONE] Logger Test (1.00s)
+2026-08-02 17:10:31,497 | WARNING | Could not load .segmentation.segment_object: module 'utils.logger' has no attribute 'warning'
+2026-08-02 17:10:31,501 | WARNING | Could not load .mesh_processing.process_mesh: module 'pipeline.mesh_processing' has no attribute 'process_mesh'
+2026-08-02 17:10:31,501 | WARNING | Could not load .repair.repair_mesh: module 'pipeline.repair' has no attribute 'repair_mesh'
+2026-08-02 17:10:31,502 | WARNING | Could not load .export.export_model: module 'pipeline.export' has no attribute 'export_model'
+2026-08-02 17:12:08,337 | WARNING | Could not load .segmentation.segment_object: module 'utils.logger' has no attribute 'warning'
+2026-08-02 17:13:02,291 | WARNING | Could not load .repair.repair_mesh: module 'pipeline.repair' has no attribute 'repair_mesh'
+2026-08-02 17:13:02,291 | WARNING | Could not load .export.export_model: module 'pipeline.export' has no attribute 'export_model'
+2026-08-02 17:14:10,608 | WARNING | Could not load .segmentation.segment_object: module 'utils.logger' has no attribute 'warning'
+2026-08-02 17:14:14,807 | WARNING | Could not load .export.export_model: module 'pipeline.export' has no attribute 'export_model'
+2026-08-02 17:15:16,463 | WARNING | Could not load .segmentation.segment_object: module 'utils.logger' has no attribute 'warning'
+2026-08-02 17:16:30,737 | WARNING | Could not load .segmentation.segment_object: module 'utils.logger' has no attribute 'warning'
+2026-08-02 17:23:18,768 | WARNING | Could not load .segmentation.segment_object: module 'utils.logger' has no attribute 'warning'
