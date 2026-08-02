@@ -1,25 +1,99 @@
-torch
-torchvision
-torchaudio
+# ============================================================
+# 3D-Miniature-AI
+# Advanced Image To 3D Pipeline Dependencies
+# Google Colab / CUDA Compatible
+# ============================================================
 
-numpy
-opencv-python
-pillow
-pyyaml
-tqdm
 
-open3d
-trimesh
-pymeshfix
-pyvista
+# -----------------------------
+# Core Python
+# -----------------------------
+numpy>=1.26.4
+scipy>=1.12.0
+pandas>=2.2.0
+pyyaml>=6.0.1
+tqdm>=4.66.0
 
-transformers
-accelerate
-diffusers
-safetensors
 
-huggingface_hub
-einops
-omegaconf
+# -----------------------------
+# Deep Learning
+# -----------------------------
+torch>=2.2.0
+torchvision>=0.17.0
+torchaudio>=2.2.0
 
+accelerate>=0.27.0
+transformers>=4.38.0
+diffusers>=0.27.0
+safetensors>=0.4.2
+einops>=0.7.0
+
+
+# -----------------------------
+# Image Processing
+# -----------------------------
+opencv-python-headless>=4.9.0
+Pillow>=10.2.0
+scikit-image>=0.22.0
+imageio>=2.34.0
+
+
+# -----------------------------
+# SAM2 Segmentation
+# -----------------------------
 git+https://github.com/facebookresearch/sam2.git
+
+
+# -----------------------------
+# Hunyuan3D Dependencies
+# -----------------------------
+huggingface-hub>=0.21.0
+omegaconf>=2.3.0
+triton>=2.2.0
+xformers>=0.0.24
+
+
+# -----------------------------
+# 3D Processing
+# -----------------------------
+open3d>=0.18.0
+trimesh>=4.0.0
+pyvista>=0.43.0
+vtk>=9.3.0
+
+
+# -----------------------------
+# Mesh Repair
+# -----------------------------
+pymeshfix>=0.17.0
+meshio>=5.3.5
+
+
+# -----------------------------
+# 3MF / Advanced Export
+# -----------------------------
+lib3mf>=2.4.1
+
+
+# -----------------------------
+# Visualization
+# -----------------------------
+matplotlib>=3.8.0
+
+
+# -----------------------------
+# Utilities
+# -----------------------------
+requests>=2.31.0
+psutil>=5.9.0
+rich>=13.7.0
+loguru>=0.7.2
+
+
+# -----------------------------
+# Optional Performance
+# -----------------------------
+ninja
+packaging
+setuptools
+wheel
